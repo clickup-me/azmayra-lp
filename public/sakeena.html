@@ -243,9 +243,9 @@ COLORS.forEach(function(c,i){
 });
 document.querySelectorAll('#sz button').forEach(function(b){b.onclick=function(){sel.size=b.dataset.s;render(false)}});
 /* ===== CS shift (jam WIB) ===== */
-var SHIFTS=[{label:'Shift Pagi',start:4,end:13,name:'Myra',wa:'6281288862334'},{label:'Shift Siang-Malam',start:13,end:4,name:'Emma',wa:'628111113538'}];
+var SHIFTS=[{label:'Shift Pagi',start:4,end:11,name:'Myra',wa:'6281288862334'},{label:'Shift Siang-Malam',start:11,end:4,name:'Emma',wa:'628111113538'}];/* Overlap 11:00-13:00 WIB: lead dibagi Emma 60% / Myra 40%, dipilih sekali per hari per pengunjung */var _azOvPick;function azOverlap(list,h){if(h<11||h>=13)return null;var day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Jakarta'}).format(new Date()),pick=_azOvPick;if(!pick){try{var sv=JSON.parse(localStorage.getItem('az_cs_ov')||'null');if(sv&&sv.d===day)pick=sv.n}catch(e){}}if(!pick){pick=Math.random()<0.6?'Emma':'Myra';try{localStorage.setItem('az_cs_ov',JSON.stringify({d:day,n:pick}))}catch(e){}}_azOvPick=pick;for(var i=0;i<list.length;i++)if(list[i].name===pick)return list[i];return null}
 function hourWIB(){try{return +new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hour12:false,timeZone:'Asia/Jakarta'}).format(new Date())%24}catch(e){return new Date().getHours()}}
-function getCS(){var h=hourWIB();for(var i=0;i<SHIFTS.length;i++){var s=SHIFTS[i];if(s.start<s.end?(h>=s.start&&h<s.end):(h>=s.start||h<s.end))return s}return SHIFTS[0]}
+function getCS(){var h=hourWIB();var ov=azOverlap(SHIFTS,h);if(ov)return ov;for(var i=0;i<SHIFTS.length;i++){var s=SHIFTS[i];if(s.start<s.end?(h>=s.start&&h<s.end):(h>=s.start||h<s.end))return s}return SHIFTS[0]}
 function waUrl(){
  var t='Halo Azmayra, saya mau ikut PO '+SK.NAME+' (warna '+sel.color.n+' / size '+sel.size+'). Boleh info detail & estimasi pengirimannya?';
  return 'https://wa.me/'+getCS().wa+'?text='+encodeURIComponent(t);
