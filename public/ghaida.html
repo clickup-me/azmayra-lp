@@ -631,16 +631,9 @@ footer{background:#080E0A;padding:36px 5vw 100px}
 
 <!-- OFFER + COUNTDOWN -->
 <div style="background:var(--bg);padding:56px 5vw;text-align:center">
-  <p class="ey ey-light r">Penawaran terbatas</p>
+  <p class="ey ey-light r">Harga via WhatsApp</p>
   <h2 class="st r" style="color:white">Dapatkan harga terbaik —<br><span class="hl">langsung via WA.</span></h2>
   <p style="font-size:13px;color:var(--muted);margin-bottom:0" class="r">Tanpa biaya platform, tanpa potongan marketplace</p>
-  <div class="cd-wrap r">
-    <div class="cd-block"><div class="cd-num" id="cdH">00</div><div class="cd-label">Jam</div></div>
-    <div class="cd-sep">:</div>
-    <div class="cd-block"><div class="cd-num" id="cdM">00</div><div class="cd-label">Menit</div></div>
-    <div class="cd-sep">:</div>
-    <div class="cd-block"><div class="cd-num" id="cdS">00</div><div class="cd-label">Detik</div></div>
-  </div>
   <div class="offer-cards-wrap">
     <div class="offer-card r">
       <div class="oc-name">Ghaida Skirt — 1 pcs</div>
@@ -987,12 +980,6 @@ function tFaq(btn){
   window.addEventListener("resize",build);build();
 })();
 
-/* ===== COUNTDOWN ===== */
-(function(){
-  var now=new Date(),target=new Date(now);target.setHours(23,59,59,0);
-  function tick(){var diff=target-new Date();if(diff<=0){target.setDate(target.getDate()+1);return;}var h=Math.floor(diff/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);document.getElementById("cdH").textContent=String(h).padStart(2,"0");document.getElementById("cdM").textContent=String(m).padStart(2,"0");document.getElementById("cdS").textContent=String(s).padStart(2,"0");}
-  tick();setInterval(tick,1000);
-})();
 
 /* ===== CS ADMIN ===== */
 function openAdmin(){
